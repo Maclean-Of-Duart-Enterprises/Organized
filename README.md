@@ -1,395 +1,2114 @@
-Organized
+Organized 1.1.7
 
 Developed by Maclean Of Duart Enterprises
 
-Organized is a free, open-source, offline-first Android application for personal organization, planning, time management, everyday calculations and digital focus. It combines daily schedules, alarms, a calendar, notes, shopping lists, world clocks, scientific calculations, device utilities and configurable home-screen widgets in one native Android interface.
+Organize your life, manage your time, plan your activities and maintain control over your information.
 
-Organized uses local storage and device capabilities instead of requiring an online account, cloud service or remote processing system. Its appearance, navigation, language, notifications and optional access controls can be customized independently.
+Organized is a comprehensive, open-source personal organization and productivity application that combines daily schedules, alarms, calendars, notes, shopping lists, calculators, practical utilities, Focus management, customizable interfaces, local security and cross-platform backup systems into a single application.
 
-1. Home and Daily Insights
+Organized is designed for independent, local-first operation without mandatory cloud services, user accounts, advertising, analytics or tracking.
 
-- Live device date and clock, with independent visibility controls, optional seconds, full/short/numeric date formats and system, 12-hour or 24-hour time formats.
-- Today's calendar events, including recurring and multi-day events, with times, description previews and completion status. Cancelled events are omitted from the Home agenda.
-- Planned notes appear automatically on their individually assigned dates, independently of pinning or creation dates. Create a note already planned for today directly from Home.
-- Optional read-only Daily Schedule panel: displays today's tasks from the main alarm profile in chronological order, including tasks whose alarms are disabled. Browsing another schedule does not change this panel.
-- Compact pinned page shortcuts with customizable labels, emojis and ordering. Page pins are independent of pinned notes, calendar events and shopping lists.
-- Pinned records provide quick access to important information. Protected notes display locked placeholders rather than private previews.
-- Optional Daily Insights panel combines calendar events, main-schedule tasks and planned notes into a single daily plan. All-day events appear first, timed activities follow chronologically, and date-only notes appear last. Completed events are identified; cancelled events and expired or protected notes are excluded.
-- Daily Insights is disabled by default and, when enabled, appears at the bottom of Home, below the entire Pinned section. Its switch is under Settings → Pages → Home. It is also available as an independent launcher widget.
-- The date and agenda refresh in response to navigation, relevant local changes and device time changes. Custom Home background photographs and colors are supported.
+1. Application information
 
-2. Daily Schedule and Alarms
+- Application name: Organized
+- Current version: 1.1.7
+- Android version code: 18
+- Developer: Maclean Of Duart Enterprises
+- Android application ID: com.macleanofduartenterprises.com
+- License: GNU Affero General Public License v3.0 only (AGPL-3.0-only)
+- Website: https://macleanofduartenterprises.com
+- GitHub: https://github.com/Maclean-Of-Duart-Enterprises/Organized
 
-Create multiple independently named routine profiles, such as workdays, weekends or holidays. Profiles can be added, renamed, selected and deleted using the profile control beside Home. Exactly one profile is designated as the main alarm schedule; viewing or editing another profile does not activate its alarms.
+Supported platforms
 
-Each task supports an editable title, description, time, repeating weekdays and independent alarm configuration:
+- Android 11 and newer
+- Ubuntu
+- Debian
+- General Linux distributions
+- Microsoft Windows
 
-- Enable or disable its alarm without deleting the task.
-- Set an advance reminder from 0 to 1,440 minutes before the task.
-- Select the default alarm tone, an installed tone or silent operation.
-- Enable or disable vibration.
-- Choose any whole-second ringing duration from 1 to 600 seconds; the default is 60 seconds.
+The Android application uses Kotlin and native Android components. The desktop application uses Python and Tk-based graphical components, with an interface adapted specifically for desktop and laptop computers.
 
-The schedule uses compact single-line task rows with time, task information and 🔔/🔕 alarm indicators. The pencil opens editing controls. Daily date navigation and read-only Home schedule visibility are available without changing the main alarm profile.
+Android and Ubuntu editions have been successfully compiled and operated on the developer's devices.
 
-Task alarms use Android AlarmManager and a foreground media-playback service during ringing. The full-screen alarm activity can wake the screen and display the task name, scheduled time, notes and current time over the lock screen without unlocking the device. Dismiss, Snooze 5 minutes, Snooze 10 minutes and queued-alarm management are supported. Simultaneous alarms are queued rather than mixed together. Future regular alarms are rescheduled after reboot, application replacement and relevant clock/time-zone changes.
+2. Home dashboard
 
-Daily and weekly schedule exports are scoped to the viewed profile. PDF uses a single A4 portrait page; PNG uses a continuous image; TXT uses compact task lines. Visual exports use the configured colors and font, preserve task titles/details, and include weekdays in weekly exports. Dense schedules scale down to fit one PDF page; detailed alarm metadata is intentionally omitted from the compact layout.
+The Home page provides a centralized overview of personal information, upcoming activities, frequently accessed pages and daily responsibilities.
 
-3. Calendar and Event Management
+Date and time
 
-Five calendar views are available: Day, Week, 2 weeks, Month and Year. Previous, Today and Next controls navigate the displayed period. Tapping a date in a grid selects its inline daily agenda without automatically changing the calendar view. The selected date's events appear below the calendar and Add event control, above World clocks. Go To Day View ➡️ explicitly opens the selected day; Back restores the previous grid. Tapping an event opens its management menu.
+- Live local clock.
+- Current date display.
+- Optional clock visibility.
+- Optional date visibility.
+- Optional seconds display.
+- Configurable time formatting.
+- Configurable date formatting.
+- Support for local time-zone changes.
+- Automatic updates as the date and time change.
 
-Event features:
+Customizable page shortcuts
 
-- Timed, all-day and multi-day events with titles, start/end dates and times, descriptions and status (scheduled, completed or cancelled).
-- Daily, weekly, biweekly, monthly, quarterly, semiannual and annual recurrence, including monthly/quarterly/semiannual ordinal-weekday recurrence such as the first or last Sunday.
-- User-selected recurrence end dates within the five-year recurrence horizon. Missing fifth weekdays are skipped for ordinal rules.
-- Multiple independently enabled reminders per event, with configurable reminder dates/times.
-- Edit a single occurrence or an entire series; delete individual occurrences or entire series. Individually edited occurrences can be detached from a series, while excluded occurrences remain excluded.
-- Individual event pinning to Home and individual or bulk export.
+Users can personalize their Home page by selecting which application pages appear as shortcuts.
 
-Calendar import and export
+- Pin and unpin application pages.
+- Customize shortcut names.
+- Customize shortcut emoji and icons.
+- Rearrange shortcut positions.
+- Access frequently used pages directly from Home.
+- Retain access to unpinned pages through the navigation menu.
+- Configure the default application startup page.
 
-Import local ICS files using Android's document picker, review an import summary and confirm the merge. The importer handles supported VEVENT records, folded and escaped text, date-only events, UTC/local times and recognized time-zone IDs, descriptions, locations, URLs, durations, supported recurrence rules, EXDATE exclusions, individual recurrence overrides and supported absolute/relative VALARM reminders. Deterministic identifiers prevent duplicate imports from overwriting existing records.
+Home appearance
 
-Export events to ICS, PDF or TXT, individually, by selection, by displayed period or in bulk. ICS export writes discrete occurrences, preserving edited and excluded instances, with local floating event times and UTC alarm timestamps. Imports are one-time merges, not synchronization with an online calendar. ICS files are limited to 8 MB and 10,000 VEVENT records. Unsupported complex recurrence or time-zone rules are reported; RDATE, RANGE overrides and repeated VALARM repetitions are not fully supported.
+- Custom background photographs.
+- Custom background colors.
+- Color-wheel selection.
+- Restore default background.
+- Independent application palette and Home background settings.
+- Configurable text appearance.
 
-Calendar preferences and insights
+Pinned information
 
-Settings → Pages → Calendar provides default calendar view (Month by default), time format, week-start day, week-number display, all-day/multi-day grouping, cancelled-event visibility, event emojis, default event duration (1–1,440 minutes; default 60), calendar notifications and an optional Calendar Insights panel.
+Pin important information directly to the Home dashboard, including:
 
-Calendar Insights summarizes the displayed period: total, scheduled, completed, cancelled, all-day and recurring occurrences, plus enabled reminders. The independent Calendar Insights launcher widget summarizes the current month.
+- Individual notes.
+- Calendar events.
+- Shopping lists.
+- Application page shortcuts.
 
-4. World Clocks
+Pinned information remains accessible independently of the date on which it was created or scheduled.
 
-The World clocks section below the calendar supports multiple independently configured clocks. Search the device's local time-zone database, add a clock, customize its name, reorder, edit or delete it. Each clock displays its local date, time and zone abbreviation.
+Notes pinned to Home are managed separately from notes pinned within the Notes page.
 
-Daylight-saving changes, fractional-hour offsets and international date changes follow the device's time-zone database. No cities are preconfigured, and no location permission or Internet time service is needed. Clock accuracy depends on the device's system time and time-zone data.
+Daily agenda
 
-5. Notes
+The daily agenda provides an overview of activities associated with the current local date.
 
-Notes uses vertically arranged, searchable previews and a dedicated reading view. Tap a note to read it; use the pencil to edit. Titles are optional. New notes include creation timestamps; older notes without stored creation dates are not assigned fabricated dates.
+It includes:
 
-- Compose text, attach multiple photographs and add freehand sketches with ink-color selection, undo and clear controls.
-- Customize the background of each note or use the application's theme.
-- Pin notes within the Notes list and/or to Home independently. Unpinning from one location does not alter the other.
-- Assign an optional planned date for Home agenda and Daily Insights inclusion.
-- Assign an optional expiration date. The note and its inline attachments are removed at the start of that date in device-local time; clear the date to retain the note indefinitely. Existing and new notes do not expire by default.
-- Long-press to enter selection mode, tap additional notes to toggle selection, or use Select all at the top. Bulk actions include export, independent pinning/unpinning and confirmed deletion.
-- Export individual or selected notes to TXT or PDF. PDF includes image attachments; TXT includes text and an attachment count.
-- Protect the entire Notes page or individual notes with optional independent PINs (see Security).
+- Scheduled calendar events.
+- All-day events.
+- Multi-day events overlapping the current date.
+- Recurring calendar occurrences.
+- Notes specifically planned for today.
+- Completed-event indicators.
 
-TXT and ZIP import
+Cancelled events are excluded from the daily agenda.
 
-Import single TXT files, multiple TXT files, multiple ZIP archives or mixed selections using the document picker. TXT files in ZIP subfolders are recognized; each becomes a separate editable note using the filename as its title. Text line breaks are retained (normalized to LF).
+Users can create notes planned for the current day directly from Home.
 
-UTF-8, UTF-16 with BOM and selectable Windows-1251/Windows-1252 legacy decoding are supported. Exact title/body duplicates are skipped. Confirm the import summary before records are saved.
+Optional Daily Schedule panel
 
-ZIP entries are read locally in memory, not extracted into device directories. Limits include 1 MiB per TXT file, 16 MiB per ZIP, 32 MiB input and expanded data per batch, 8 MiB accepted text, 500 notes/selected files and 2,000 ZIP entries. Encrypted ZIPs, nested ZIP archives and non-TXT members are not imported. Exported multi-note TXT documents are imported as one note rather than split by guessed boundaries.
+Display the main Daily Schedule profile directly on Home.
 
-6. Shopping Lists
+- Read-only overview of today's routine.
+- Automatically follows the designated main schedule.
+- Displays applicable tasks and scheduled times.
+- Independent visibility setting.
+- Does not change task alarm configurations.
 
-Manage multiple independent lists with editable names, notes, currency labels, colors and Home pinning. Each product has a name, quantity or volume, custom unit, supplier/store, optional unit price, details and purchase status.
+Daily Insights
 
-- Decimal arithmetic calculates item costs, estimated priced totals and purchased totals. Unpriced products are omitted from monetary totals; currency labels do not perform currency conversion.
-- Check a product to move it to the end of the Purchased group; uncheck it to move it to the top of To purchase. Purchase status and ordering persist locally.
-- Reorder products within their groups, duplicate or delete products, reorder or duplicate lists, reset all purchase checkboxes and delete lists with confirmation.
-- Export lists in TXT or PDF, following the visible product order. Lists and individual-list products can also be displayed in launcher widgets.
+Daily Insights combines information from several Organized systems into one consolidated daily planning panel.
 
-7. Scientific Calculator and Conversion Tools
+It includes:
 
-The Calculator page is accessible from Tabs and the calculator header shortcut. It opens the scientific keypad by default, with DEG/RAD selection, basic arithmetic, parentheses, percentage, powers, square roots, trigonometric functions, logarithms, π and e. Calculations use a local expression parser; percent is postfix division by 100.
+- Today's calendar events.
+- All-day calendar activities.
+- Timed appointments.
+- Main Daily Schedule tasks.
+- Tasks with disabled alarms.
+- Notes planned for the current date.
+- Completed-event indicators.
 
-Its dropdown provides ten entries:
+All-day activities appear before timed activities, followed by date-only planned notes.
 
-- Calculator — scientific calculations.
-- Unit Converter — length, mass, volume, temperature, area, speed, time, pressure, energy and digital data; metric, imperial and other included units.
-- Percentage — percentage of a value, percentage ratio and percentage change.
-- Tip Calculator — tip, bill total and cost per person.
-- Number Base — integer conversion between bases 2–36.
-- Date/Age — calendar date differences and age.
-- Aspect Ratio — calculate proportional width or height.
-- Loan/EMI — fixed-rate monthly payments, total repayment and interest; excludes fees.
-- Formulas — rectangle, circle and triangle area, Pythagorean theorem, Ohm's law, speed and simple interest.
-- Unit Circle — interactive angle, sine, cosine and tangent.
+Expired notes, protected note content and cancelled events are excluded where applicable.
 
-8. Tools and Device Utilities
+Daily Insights can be enabled or disabled under:
 
-The Tools page includes ten native utilities:
+Settings → Pages → Home
 
-- Sound Meter — live relative microphone RMS level in dBFS, not calibrated sound-pressure level.
-- Metal Detector — magnetic field strength in µT using the phone's magnetometer, not a dedicated metal detector.
-- Flashlight — control an available device torch.
-- Stopwatch — stopwatch with start, pause, reset and laps, plus countdown timer mode.
-- Color Picker — live rear-camera preview with a central crosshair, averaged center sample and HEX/RGB/HSV readings. Hold or resume sampling, copy HEX, restart camera or switch to the manual color wheel with brightness adjustment.
-- Morse Code — text-to-Morse and Morse-to-text conversion.
-- Metronome — adjustable beats per minute and beats per bar.
-- Pitch Tuner — microphone-based frequency, musical note and tuning deviation.
-- Tone Generator — integer frequencies from 20–16,000 Hz with sine, square, triangle and sawtooth waveforms.
-- Vibration Patterns — six selectable patterns.
+In version 1.1.7, Daily Insights appears at the bottom of Home, beneath the pinned notes, events and shopping lists.
 
-Utilities operate locally using Android APIs. Microphone and camera access is requested when relevant tools are used. Samples are processed in memory; the microphone tools do not save recordings and camera color sampling does not save photos or videos.
+The in-app Daily Insights panel and Android launcher Daily Insights widget are independently configurable.
 
-Active sessions are cleaned up when leaving the utility or backgrounding the app. Hardware availability and device behavior determine functionality. Camera colors depend on lighting, exposure and white balance; Morse audio/light playback and individual tool favorites are not included. The stopwatch/timer is foreground-only.
+3. Daily Schedule
 
-9. Focus Mode
+The Daily Schedule system provides reusable daily and weekly routines with independent task alarms.
 
-Settings → Focus contains optional, locally enforced digital focus controls. The master switch defaults to off. Create multiple named profiles with independent enabled states, weekdays, fixed time windows, all-day or overnight schedules, and selected restrictions.
+It is suitable for personal routines, work schedules, study schedules, family responsibilities, prayer schedules, exercise routines and other recurring activities.
 
-- App blocking: optional accessibility access detects foreground app package names and returns to Home when a restricted application is opened.
-- Screen-time limits: configure 1–1,440 minutes per app. Optional usage access estimates daily foreground usage since local midnight; enforcement applies during active Focus windows.
-- Notification quieting: optional notification-listener access snoozes eligible posted notifications from selected apps. Calls, alarms, ongoing/non-clearable notifications and protected packages are exempt.
-- Task-linked windows: choose a Daily Schedule profile and start/end tasks. Focus follows their scheduled times and compatible repeating weekdays, including overnight intervals. Editing task times adjusts the window. Missing tasks, identical times or incompatible weekdays make that linked rule inactive until corrected.
-- Overlapping profiles: combine restrictions and apply the smallest relevant screen-time limit.
-- Compatible Ubuntu Launcher integration: scheduled dumb-phone mode via a signature-protected local bridge. The launcher's manual mode remains independent, and scheduled mode expires automatically. Both apps must be signed with the same certificate and have compatible bridge implementations (introduced in Ubuntu Launcher 1.1.5).
+Multiple schedule profiles
 
-Focus is a voluntary productivity aid, not device-owner management or tamper-resistant OS-level suspension. Notification snoozing occurs after delivery and may not prevent the initial sound. Android permissions, power restrictions, alternate launch routes and multi-window behavior can affect enforcement.
+Create and maintain independent schedule profiles.
 
-Organized does not store usage history or notification text or transmit Focus information externally.
+- Create new schedule profiles.
+- Rename existing profiles.
+- Switch between profiles.
+- Delete unwanted profiles.
+- Designate one profile as the main schedule.
+- Maintain independent tasks within each profile.
+- View alternative schedules without changing the main alarm profile.
 
-10. Native Android Widgets
+The main schedule determines which profile supplies active task alarms and applicable Home information.
 
-Settings → General → Widgets configures independent, resizable launcher widgets with a selectable section, row limit (1–20) and shopping-list target when applicable. There are 18 predefined content types:
+Task management
 
-Home
+Each scheduled task can contain:
 
-1. Clock and date.
-2. Daily insights.
-3. Home agenda.
-4. Pinned records.
-5. Pinned pages.
+- Task title.
+- Additional notes or instructions.
+- Scheduled time.
+- Selected weekdays.
+- Individual alarm enablement.
+- Alarm lead time.
+- Alarm duration.
+- Alarm sound.
+- Vibration configuration.
 
-Daily Schedule
+Tasks can be added, edited and deleted independently.
 
-6. Today's main schedule.
+Compact schedule presentation
 
-Calendar
+The Android Daily Schedule uses a compact, single-row task presentation.
 
-7. Calendar events.
-8. Upcoming events.
-9. Calendar insights.
-10. World clocks.
+Each task displays its scheduled time, title or description and alarm status.
 
-Notes
+- Bell indicator for enabled alarms.
+- Muted-bell indicator for disabled alarms.
+- Early alarm information when configured.
+- Horizontally scrollable long descriptions.
+- Direct access to task management controls.
 
-11. Notes.
-12. Pinned in Notes.
-13. Planned notes.
+The desktop edition adapts the schedule to wider computer displays with dedicated task-management buttons and profile controls.
 
-Shopping Lists
+Independent alarm configuration
 
-14. Shopping lists.
-15. Shopping list products.
+Each task supports its own alarm settings.
 
-Application shortcuts
+- Alarm enabled or disabled.
+- Selected repeat weekdays.
+- Alarm lead time from 0 to 1,440 minutes.
+- Custom ringing duration from 1 to 600 seconds.
+- Default alarm sound.
+- Installed Android alarm sound selection.
+- Silent alarm option.
+- Optional vibration.
 
-16. Calculator.
-17. Tools.
-18. Settings.
+An alarm can be configured to activate at the scheduled task time or in advance.
 
-Widget taps open the corresponding app page. Widgets use the configured palette and refresh following local saves, credential changes and supported system/provider updates.
+Alarm sound availability depends on the operating system and installed audio resources.
 
-Periodic refresh is requested every 30 minutes; actual timing depends on Android. A native clock widget uses TextClock; world-clock lists refresh periodically.
+Schedule exports
 
-A compatible widget host is required, and in-app pinning depends on launcher support. Widgets are read-only, with predefined sections rather than arbitrary screen replicas. Calculator and Tools widgets are shortcuts, not embedded interactive calculators.
+Export schedules for printing, sharing, archiving or viewing outside Organized.
 
-Configured app locks mask widget data; configured Notes or individual-note locks exclude protected notes even if unlocked inside Organized. Other selected widget content is intentionally shared with the launcher, so avoid placing sensitive records on a publicly visible home screen.
+Supported formats include:
 
-11. Security and Clickable Links
+- TXT text documents.
+- PDF documents.
+- PNG images.
 
-Settings → Security manages the optional whole-app PIN/password lock, manual Lock now, automatic inactivity locking and timeout. Settings → Pages → Notes manages the independent Notes-page PIN and individual-note PINs; individual locks are also available from note actions.
+Android supports compact daily and weekly schedule exports based on the selected profile.
 
-- PINs: 4–12 digits. Whole-app passwords: 6–128 characters.
-- Credentials use separate salted PBKDF2-HMAC-SHA256 hashes with 210,000 iterations; no plaintext PIN/password storage.
-- Five unsuccessful attempts impose a 60-second retry delay. Changing/removing a credential requires its current value. No forgotten-credential recovery is provided.
-- Optional inactivity lock defaults to five minutes when configured and accepts 1–1,440 minutes. Cold launch requires authentication again; leaving protected Notes scopes clears their unlock grants.
-- Locked note titles, previews and attachments are hidden; protected notes are excluded from content search, bulk selection and export until authorized. Android FLAG_SECURE protects application windows when locks are configured.
-- Credentials are kept separately from ordinary settings backups. Importing appearance settings cannot disable locks. Alarms continue independently and may display task information on the lock screen.
+PDF schedules are formatted onto a single A4 portrait page. PNG exports use a single image, while TXT exports use compact task listings.
 
-These are in-app access controls, not encryption of stored records. Existing exports remain outside the lock system. Automatic locking can discard unsaved edits and pending import/export callbacks. Expiration is not forensic secure erasure and does not delete external copies.
+Android visual schedule exports incorporate applicable appearance settings, including fonts, backgrounds, cards and contrast colors.
+
+Very dense schedules may require smaller text to fit on a single page.
+
+4. Alarm and reminder system
+
+Organized incorporates a dedicated Android alarm system for scheduled tasks.
+
+Android full-screen alarms
+
+When an alarm activates, Organized can display a dedicated alarm interface containing:
+
+- Current time.
+- Scheduled task time.
+- Task title.
+- Task notes.
+- Dismiss control.
+- Five-minute snooze.
+- Ten-minute snooze.
+- Stop-all control when multiple alarms are queued.
+
+The alarm activity can wake the display and appear over the secure lock screen without unlocking the device.
+
+Alarm playback
+
+- Individual task alarm sounds.
+- Repeating sound playback during the configured duration.
+- Optional vibration.
+- Automatic stopping when the configured duration expires.
+- Manual dismissal.
+- Snooze functionality.
+- Foreground media-playback service during active ringing.
+
+The ringing service does not need to operate continuously when no alarm is active.
+
+Multiple simultaneous alarms
+
+When multiple task alarms activate together, Organized queues the alarms and processes their individual configurations.
+
+- Independent ringing durations.
+- Independent sound and vibration settings.
+- Individual dismissal.
+- Protection against stale alarm controls affecting subsequent alarms.
+- Stop-all functionality for the active and queued ringing sessions.
+
+Queued alarms may ring later than their original scheduled times.
+
+Alarm restoration
+
+Android schedules are recalculated following supported system events, including:
+
+- Device reboot.
+- Application replacement or update.
+- System time changes.
+- Time-zone changes.
+
+Ordinary scheduled alarms are restored as appropriate. Previously scheduled snoozes are not restored after reboot or force-stop.
+
+Desktop alarms
+
+The Ubuntu, Linux and Windows editions include an in-process alarm scheduler and a dedicated topmost alarm interface.
+
+Desktop alarm functionality includes:
+
+- Scheduled task monitoring.
+- Alarm notification windows.
+- Dismissal.
+- Five-minute snooze.
+- Ten-minute snooze.
+- Configurable alarm duration.
+
+The desktop application generally needs to remain running for its scheduler to operate. Desktop alarms do not reproduce Android's native AlarmManager, lock-screen or foreground-service architecture.
+
+Alarm permissions and limitations
+
+Android alarm delivery depends on relevant operating-system permissions and settings.
+
+For reliable operation, enable applicable permissions for:
+
+- Notifications.
+- Exact alarms.
+- Full-screen alarms.
+- Foreground alarm playback.
+
+Battery restrictions, force-stopping the application, device shutdown, Do Not Disturb settings and revoked permissions can affect alarm delivery.
+
+Organized does not bypass Android's secure lock screen or system audio restrictions.
+
+5. Calendar
+
+Organized includes a comprehensive local calendar system supporting individual appointments, recurring activities, reminders and calendar-file interoperability.
+
+Calendar views
+
+Five calendar viewing modes are available:
+
+- Day.
+- Week.
+- Two weeks.
+- Month.
+- Year.
+
+Users can navigate between dates and periods using previous, next, today and date-selection controls.
+
+Interactive calendar navigation
+
+- Select individual dates.
+- View events associated with a selected date.
+- Display the selected-date agenda beneath the calendar.
+- Open the dedicated Day view using Go To Day View.
+- Navigate between months.
+- Navigate between years.
+- Select dates directly from calendar grids.
+- View event previews and event counts.
+- Access individual event-management controls.
+
+Selecting a date in the broader calendar views does not require immediately leaving the current calendar view.
+
+Calendar events
+
+Individual events support:
+
+- Event title.
+- Start date.
+- Start time.
+- End date.
+- End time.
+- Additional notes.
+- All-day event configuration.
+- Multi-day events.
+- Event reminders.
+- Event status.
+- Home pinning.
+
+Events can be created, viewed, edited, exported and deleted.
+
+Event statuses
+
+Organized supports event states including:
+
+- Scheduled.
+- Completed.
+- Cancelled.
+
+Completed events remain identifiable in calendar and planning views.
+
+Cancelled events can be hidden or displayed according to applicable calendar settings.
+
+Recurring events
+
+Create reusable recurring event series.
+
+Native recurrence options include:
+
+- Weekly.
+- Every two weeks.
+- Monthly.
+- Quarterly.
+- Semiannually.
+- Annually.
+
+Recurring events support an inclusive selected end date and a maximum recurrence horizon of five years from the series start.
+
+The ICS importer additionally recognizes supported daily recurrence rules.
+
+Recurring event management
+
+- Edit an individual occurrence.
+- Edit an entire recurring series.
+- Delete an individual occurrence.
+- Delete an entire series.
+- Retain excluded occurrences.
+- Preserve detached and individually modified occurrences.
+- Regenerate remaining occurrences when applicable series settings change.
+- Preserve occurrence-specific pinning and reminder information.
+
+Deleting an individual occurrence does not require deleting the entire recurring series.
+
+Multiple event reminders
+
+Calendar events support multiple independently configured reminders.
+
+- Reminder date.
+- Reminder time.
+- Individual enablement.
+- Multiple reminders for one event.
+- Imported relative reminder offsets.
+- Imported absolute reminder times where supported.
+
+Android calendar reminders are delivered through high-priority notifications.
+
+Calendar reminders are separate from the full-screen Daily Schedule ringing system.
+
+6. ICS calendar import and export
+
+Organized supports the standard iCalendar ".ics" file format for transferring calendar information between compatible applications.
+
+ICS import
+
+Import calendar files directly through the local file-selection interface.
+
+Supported ICS information includes:
+
+- Standard VEVENT records.
+- Event titles.
+- Event descriptions.
+- Start and end times.
+- Date-only events.
+- All-day events.
+- Event durations.
+- Local timestamps.
+- UTC timestamps.
+- Recognized IANA time zones.
+- Location and URL information.
+- Supported recurring event rules.
+- Recurrence exclusions.
+- Individual recurrence overrides.
+- Supported VALARM reminders.
+- Escaped text.
+- Folded calendar lines.
+
+Recurrence compatibility
+
+The ICS importer recognizes supported recurrence structures, including:
+
+- Daily recurrence.
+- Weekly recurrence.
+- Biweekly recurrence.
+- Monthly recurrence.
+- Quarterly recurrence.
+- Semiannual recurrence.
+- Annual recurrence.
+- Monthly ordinal weekdays.
+- Negative ordinal weekdays, such as the last Sunday of a month.
+- Supported COUNT and end-date restrictions.
+- EXDATE exclusions.
+- Supported RECURRENCE-ID overrides.
+
+For example, supported imported events can repeat on the first, second, third, fourth, fifth or last specified weekday of a month.
+
+Missing fifth-weekday occurrences are skipped rather than incorrectly placed on another date.
+
+Duplicate prevention
+
+Calendar import uses stable identifiers derived from event UIDs.
+
+- Existing recognized events are skipped rather than automatically overwritten.
+- Previously exported Organized event identifiers can be recognized.
+- Importing the same supported calendar again reduces duplicate creation.
+- Import summaries provide information about imported and skipped records.
+
+Calendar export
+
+Export individual events, selected events, calendar periods or complete calendar information using the available export controls.
+
+Supported formats include:
+
+- ICS.
+- TXT.
+- PDF.
+
+Recurring calendar exports contain expanded individual occurrences rather than relying exclusively on recurrence-rule interpretation by another application.
+
+This helps preserve excluded dates and individually edited occurrences.
+
+ICS compatibility limitations
+
+Organized implements a substantial subset of iCalendar functionality but is not a complete RFC 5545 implementation.
+
+Some complex recurrence combinations, custom time-zone definitions, RDATE entries, RANGE overrides and unsupported daylight-saving patterns may be skipped or reported as unsupported.
+
+The Android importer supports files up to 8 MB and 10,000 VEVENT records, subject to the implemented validation rules.
+
+Calendar import is a local file-based operation, not continuous synchronization with Google Calendar, Microsoft Outlook, CalDAV or other online calendar services.
+
+7. Calendar Insights
+
+Calendar Insights provides statistical information about the displayed calendar period.
+
+Available information includes:
+
+- Total events.
+- Scheduled events.
+- Completed events.
+- Cancelled events.
+- All-day events.
+- Recurring events.
+- Enabled reminders.
+
+Calendar Insights can be enabled or disabled under:
+
+Settings → Pages → Calendar
+
+An Android launcher Calendar Insights widget is also available, summarizing the current month.
+
+8. World clocks
+
+The Calendar page includes a local world-clock system.
+
+Users can maintain clocks for different countries, cities and time zones.
+
+Features
+
+- Add multiple world clocks.
+- Search available time zones.
+- Assign custom clock labels.
+- Display local time for each selected zone.
+- Display local dates.
+- Display time-zone abbreviations.
+- Edit existing clocks.
+- Rearrange clock order.
+- Delete unwanted clocks.
+- Retain clock configurations in backups.
+
+World clocks use the operating system's installed time-zone information, including applicable daylight-saving adjustments and nonstandard time offsets.
+
+No location access, external clock service or Internet connection is required.
+
+Clock accuracy depends on the device's system time and installed time-zone database.
+
+9. Notes
+
+Organized includes a comprehensive local note-taking and information-management system.
+
+Notes can be used for personal records, business information, study materials, instructions, reminders, meeting notes, lists, ideas and general documentation.
+
+Note creation and editing
+
+- Create unlimited notes subject to available device storage.
+- Optional note titles.
+- Multiline note content.
+- Edit existing notes.
+- Delete notes.
+- Creation and modification information where available.
+- Dedicated reading interface.
+- Dedicated editing interface.
+- Search notes.
+- Custom note backgrounds.
+- Multiple photo attachments.
+- Freehand sketches.
+
+On Android, tapping a note opens its reading interface rather than automatically entering editing mode.
+
+The pencil control opens the note editor.
+
+The desktop edition uses a two-pane layout adapted to larger displays.
+
+Note appearance
+
+- Use the application theme background.
+- Select individual note background colors.
+- Independent color-wheel customization.
+- Display note previews.
+- Retain custom colors in local storage and portable backups.
+
+Independent note pinning
+
+Organized supports two separate note-pinning systems:
+
+1. Pin within Notes.
+2. Pin to Home.
+
+Pinning a note within Notes places it in the pinned-note group without necessarily displaying it on Home.
+
+Pinning a note to Home makes it available from the Home dashboard without changing its independent Notes-page pin status.
+
+Planned notes
+
+Assign an optional planned date to a note.
+
+- Set the note for today.
+- Select another date.
+- Change the planned date.
+- Remove the planned date.
+- Display applicable notes in the Home daily agenda.
+- Include planned notes in Daily Insights.
+
+A planned date is separate from the note's creation date.
+
+Note expiration
+
+Individual notes can have optional expiration dates.
+
+- Enable expiration for a selected note.
+- Assign an expiration date.
+- Change the expiration date.
+- Disable expiration.
+- Automatically remove expired notes during applicable maintenance operations.
+
+Notes without an expiration date remain stored until manually deleted.
+
+Multiple-note selection
+
+Organized supports bulk note management.
+
+- Long-press selection on Android.
+- Select multiple notes.
+- Select all eligible notes.
+- Bulk pinning and unpinning.
+- Bulk deletion.
+- Bulk export.
+- Separate management of Home and Notes pins.
+
+Protected notes are excluded from unauthorized bulk operations.
+
+Photo attachments
+
+Attach photographs to individual notes.
+
+- Multiple photographs per note.
+- Local image selection.
+- Display photographs in the note reader.
+- Retain photographs within note data.
+- Include supported photographs in PDF exports.
+- Preserve media in portable backups.
+
+Android samples imported images to an approximate maximum 2,000-pixel edge for storage efficiency.
+
+Freehand sketches
+
+Create handwritten drawings and diagrams within notes.
+
+- Freehand drawing.
+- Select drawing ink color.
+- Undo drawing actions.
+- Clear the drawing area.
+- Save sketches as note attachments.
+- Retain sketches in backups.
+- Include applicable drawings in PDF exports.
 
 Clickable contact information
 
-Displayed record text recognizes web URLs, email addresses, phone numbers and explicit geo links locally.
+Recognized information within supported text views can be opened directly.
 
-Tapping opens an appropriate external browser, mail app, dialer or map handler. No automatic calling, messaging or network requests are performed by Organized.
+- Website URLs.
+- Email addresses.
+- Telephone numbers.
 
-Calendar grid previews remain date selectors; editable text remains editable and links are disabled during note multi-selection.
+Links are handed to the appropriate installed operating-system application.
 
-12. Settings, Appearance and Navigation
+Organized does not need to provide its own web browser, email client or telephone service.
 
-General
+Note exports
 
-- Application theme (light/dark/system).
-- Default opening page.
-- Display.
-- Widgets.
-- Permission controls.
-- JSON settings export/import.
+Export individual notes or multiple selected notes.
 
-General → Display
+Supported formats:
 
-Ten independently editable palette roles:
+- TXT.
+- PDF.
 
-1. Primary buttons.
-2. Secondary buttons.
-3. Highlight.
-4. Warm accent.
-5. Light theme background.
-6. Dark theme background.
-7. Light theme cards and panels.
-8. Dark theme cards and panels.
-9. Light theme header.
-10. Dark theme header.
+TXT exports preserve note text and applicable attachment information.
 
-Additional appearance controls include color wheels, brightness controls and restoration of the original palette; custom Home image/color; sans-serif, serif or monospace fonts, 12–30 sp text size, bold and italic options.
+PDF exports can include note text, photographs and sketches.
 
-Pages
+TXT and ZIP note imports
 
-Individual settings entries for Home, Daily Schedule, Notes, Calendar, Shopping lists, Calculator, Tools and Settings, including page-specific controls and shortcut pinning where applicable.
+Import existing text documents into Organized.
 
-Additional settings sections
+Supported import methods include:
 
-- Focus.
-- Language.
-- Security.
-- License.
+- Single TXT file.
+- Multiple TXT files.
+- ZIP archive containing TXT files.
+- Multiple supported files and archives.
 
-Navigation and dropdown menus
+Each individual text file becomes a separate note.
 
-The 📋 Tabs menu provides page navigation and pinning. The shared anchored dropdown system uses the configured colors and fonts, opens beside its initiating control without dimming the whole screen, scrolls long lists, supports selection checkmarks and multi-select choices, and closes on outside taps, Back or locking.
+The filename is used as the initial note title, and its text becomes the note body.
 
-Actual forms, credential prompts, date/time pickers, color wheels, import summaries and deletion confirmations remain dialogs.
+Android text decoding supports UTF-8, UTF-16 with recognized byte-order markers and selectable legacy Windows-1251 or Windows-1252 decoding.
 
-Settings backup and restoration
+Exact title-and-content duplicates are skipped during supported imports.
 
-Settings JSON backups include appearance, Home photo, shortcut labels/order/pins, language, world clocks and Home/calendar preferences.
+Nested ZIP archives, encrypted ZIP archives and unsupported file types are not imported.
 
-They are not complete personal-data backups: notes, tasks, events, shopping lists, credentials, Focus profiles and widget instances are not included in ordinary settings exports.
+10. Shopping Lists
 
-13. Languages and Accessibility
+Organized provides a complete local shopping-list and purchase-planning system.
 
-Native Android resources support:
+Shopping-list management
+
+- Create multiple shopping lists.
+- Assign individual list names.
+- Add list notes.
+- Select a currency label.
+- Customize list colors.
+- Pin lists to Home.
+- Rearrange shopping lists.
+- Duplicate shopping lists.
+- Delete shopping lists.
+- Reset purchased-item statuses where available.
+
+Product information
+
+Individual shopping-list items support:
+
+- Product name.
+- Quantity or volume.
+- Measurement unit.
+- Supplier or store.
+- Optional price per unit.
+- Additional notes.
+- Purchased status.
+
+Products can be edited, rearranged, duplicated and deleted through the available management controls.
+
+Purchase tracking
+
+Mark items as purchased using their checkboxes.
+
+Purchased items move into the completed group at the bottom of the list.
+
+Unchecking an item returns it to the unpurchased group.
+
+This keeps outstanding purchases visible without requiring completed products to be deleted.
+
+Shopping calculations
+
+Organized calculates applicable shopping costs using entered quantities and unit prices.
+
+- Individual product costs.
+- Total priced-item cost.
+- Purchased-item cost.
+- Separation of priced and unpriced products.
+- Decimal-based calculations.
+
+Currency labels are configurable. Organized does not perform automatic foreign-exchange conversion.
+
+Shopping-list exports
+
+Shopping lists can be exported using supported document formats, including TXT and PDF where available.
+
+Shopping information, product ordering, prices, quantities and purchased states are included in portable backups.
+
+11. Scientific Calculator
+
+Organized includes an integrated scientific calculator accessible from the Calculator page and the Android calculator header shortcut.
+
+Mathematical operations
+
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Parentheses.
+- Decimal calculations.
+- Percentage calculations.
+- Powers.
+- Roots.
+- Trigonometric functions.
+- Logarithmic functions.
+- Mathematical constants.
+- Degree and radian modes.
+
+The calculator operates locally without an external computation service.
+
+Additional calculators
+
+The Calculator dropdown provides access to the following specialized utilities.
+
+Unit Converter
+
+Convert supported units across ten measurement categories.
+
+Useful for everyday calculations, technical measurements, construction, cooking, travel and general conversions.
+
+Percentage Calculator
+
+Calculate common percentage relationships and percentage-based values.
+
+Tip Calculator
+
+Calculate gratuities and divide expenses between multiple people.
+
+Number Base Converter
+
+Convert numbers between supported numeral systems using bases from 2 through 36.
+
+This includes binary, octal, decimal and hexadecimal conversions.
+
+Date and Age Calculator
+
+Perform supported date-difference and age calculations.
+
+Aspect Ratio Calculator
+
+Calculate proportional dimensions while maintaining a selected aspect ratio.
+
+Useful for photographs, video, screens and design work.
+
+Loan and EMI Calculator
+
+Calculate fixed-rate monthly loan payments using standard amortization calculations.
+
+Fees and other additional lender-specific charges are not automatically included.
+
+Formulas
+
+Access seven common mathematical formula calculations.
+
+Unit Circle
+
+Explore trigonometric relationships through the interactive unit-circle utility.
+
+12. Tools and practical utilities
+
+Organized incorporates ten practical utilities within its dedicated Tools page.
+
+All supported measurements, calculations and signal processing are performed locally.
+
+12.1 Sound Meter
+
+Use a compatible microphone to measure relative audio signal levels.
+
+- Live microphone input.
+- Relative RMS audio measurement.
+- Decibel full-scale readings.
+- Local processing.
+- No saved audio recordings.
+- Start and stop controls.
+
+The Sound Meter provides relative dBFS measurements rather than professionally calibrated sound-pressure-level readings.
+
+Microphone availability and permission are required.
+
+12.2 Metal Detector
+
+Use a compatible Android magnetometer to measure magnetic-field strength.
+
+- Magnetic-field readings.
+- Microtesla measurements.
+- Local sensor processing.
+- Sensor availability detection.
+
+The tool measures magnetic fields and may respond to nearby magnetic or ferromagnetic objects.
+
+It is not a replacement for a professional metal detector.
+
+Desktop computers without compatible magnetometer hardware display an availability notice.
+
+12.3 Flashlight
+
+Control the compatible Android camera flashlight.
+
+- Turn the flashlight on.
+- Turn the flashlight off.
+- Detect unavailable flashlight hardware.
+- Release flashlight resources when leaving the utility.
+
+Camera permission and compatible hardware are required.
+
+The desktop edition retains an availability page because general desktop operating systems do not provide a universal flashlight-control interface.
+
+12.4 Stopwatch and Timer
+
+Measure elapsed time using the integrated timing utility.
+
+Android includes stopwatch and timer functionality with applicable start, stop and reset controls.
+
+The desktop edition includes a stopwatch adapted to computer use.
+
+These utilities operate in the foreground and are not intended to replace the dedicated Daily Schedule alarm system.
+
+12.5 Color Picker
+
+Organized includes manual color selection and platform-specific visual color sampling.
+
+Manual Color Picker
+
+Android supports:
+
+- Interactive color wheel.
+- Hue and saturation selection.
+- Brightness adjustment.
+- HEX color values.
+- RGB color values.
+- HSV color values.
+- Copy selected HEX value.
+
+Android live-camera Color Picker
+
+The Android Color Picker opens a compatible rear-camera preview with a centered crosshair.
+
+- Live camera preview.
+- Centered sampling crosshair.
+- Averaged center-region color sampling.
+- Live HEX readings.
+- Live RGB readings.
+- Live HSV readings.
+- Hold selected color.
+- Resume live sampling.
+- Copy selected HEX value.
+- Restart camera.
+- Switch to manual color selection.
+
+Camera frames are processed locally and are not saved as photographs or video recordings.
+
+The camera is released when the tool is closed, the application is backgrounded or manual mode is selected.
+
+Results depend on lighting, camera hardware, exposure and white balance.
+
+Ubuntu, Linux and Windows Color Picker
+
+The desktop Color Picker uses an existing local photograph.
+
+Supported image formats include:
+
+- PNG.
+- JPEG.
+- WebP.
+- BMP.
+- GIF.
+- TIFF.
+
+The photograph is displayed within the desktop application.
+
+Move the mouse over the photograph to sample the corresponding original image pixel.
+
+- Crosshair mouse pointer.
+- Live color preview.
+- HEX color output.
+- RGB color output.
+- Left-click to lock the selected color.
+- Unlock selection.
+- Copy HEX value.
+
+The original photograph is not modified.
+
+12.6 Morse Code
+
+Convert text into Morse code and supported Morse code back into text.
+
+- Text-to-Morse conversion.
+- Morse-to-text conversion.
+- Local processing.
+- No network connection required.
+
+The utility provides textual conversion rather than a complete radio communications system.
+
+12.7 Metronome
+
+Generate rhythmic timing signals for music practice and other activities.
+
+Android supports:
+
+- Configurable beats per minute.
+- Tempo range from 30 to 300 BPM.
+- Configurable beats per bar.
+- Between 1 and 16 beats per bar.
+- Audible beat signals.
+- Accented first beat.
+- Beat-position display.
+- Start and stop controls.
+
+Desktop metronome playback uses the available local desktop audio or alert mechanisms.
+
+12.8 Pitch Tuner
+
+Analyze microphone input to estimate audio pitch.
+
+Useful for musical instruments, voice practice and general frequency identification.
+
+- Live microphone processing.
+- Local pitch estimation.
+- No saved audio recordings.
+- Start and stop controls.
+
+A compatible microphone and relevant permissions are required.
+
+Desktop microphone utilities require the optional sounddevice library and compatible input hardware.
+
+12.9 Tone Generator
+
+The Android Tone Generator has been revised in version 1.1.7 to use a dedicated streaming audio implementation.
+
+Supported frequencies range from 20 Hz to 16,000 Hz.
+
+Available waveforms:
+
+- Sine.
+- Square.
+- Triangle.
+- Sawtooth.
+
+The default frequency is 440 Hz.
+
+Updated Android audio system
+
+- Native Android AudioTrack streaming.
+- 44,100 Hz sample rate.
+- 16-bit PCM audio.
+- Mono output.
+- Continuous waveform generation.
+- Phase-continuous sample generation.
+- Dedicated background audio-generation thread.
+- Audio buffer sizing based on device requirements.
+- Play and stop controls.
+- Playback resource cleanup.
+- Automatic cleanup when leaving the utility.
+
+The updated system generates actual waveform samples rather than depending on a short predefined system tone.
+
+The Android implementation is designed to support continuous playback until stopped.
+
+The desktop edition currently retains a system-alert-tone fallback. It does not yet implement the Android edition's selectable-frequency waveform synthesis.
+
+12.10 Vibration Patterns
+
+Test supported Android vibration hardware using six predefined patterns.
+
+- Tap.
+- Double tap.
+- Heartbeat.
+- Pulse.
+- Wave.
+- SOS.
+
+Includes stop functionality and vibration cleanup when leaving the utility.
+
+Compatible vibration hardware is required.
+
+The desktop edition reports the absence of a standard controllable vibration motor rather than simulating unavailable hardware.
+
+13. Focus and productivity management
+
+Organized includes an optional Android Focus system designed to reduce distractions and support structured daily routines.
+
+Focus is managed through:
+
+Settings → Focus
+
+The system is disabled by default until enabled by the user.
+
+Focus profiles
+
+Create multiple independent Focus profiles.
+
+Each profile can include:
+
+- Custom profile name.
+- Enabled or disabled status.
+- Selected weekdays.
+- Start time.
+- End time.
+- All-day operation.
+- Overnight intervals.
+- Blocked applications.
+- Quiet applications.
+- Per-application screen-time limits.
+- Optional Ubuntu Launcher integration.
+
+Multiple active profiles can combine their applicable restrictions.
+
+Application blocking
+
+Select applications that should be restricted during an active Focus interval.
+
+Android application blocking requires user-granted accessibility access.
+
+Organized uses applicable foreground package information to identify blocked applications and return the user to Home.
+
+It does not need to retrieve or record the contents displayed within other applications.
+
+Essential protected applications, including Organized, the system settings, the default dialer and applicable launcher components, are excluded from blocking.
+
+Screen-time limits
+
+Configure individual daily application usage limits.
+
+- Limits from 1 to 1,440 minutes.
+- Independent limits for selected applications.
+- Local usage-statistics processing.
+- Enforcement during applicable Focus intervals.
+- Daily usage calculated from local midnight.
+
+Android usage-access permission is required.
+
+Organized does not transmit application-usage information to an external service.
+
+Quiet applications
+
+Select applications whose eligible notifications should be temporarily deferred during active Focus intervals.
+
+Android notification-listener permission is required.
+
+The system uses notification snoozing rather than intercepting all notification delivery.
+
+Calls, alarms, protected applications and certain ongoing notifications are exempt.
+
+Notification text is not recorded or stored by Organized.
+
+Task-linked Focus profiles
+
+Focus profiles can be linked directly to Daily Schedule tasks.
+
+Instead of manually entering fixed start and end times, users can select:
+
+- A Daily Schedule profile.
+- A starting task.
+- An ending task.
+- Applicable weekdays.
+
+Focus activation follows the scheduled times of the selected tasks.
+
+If task times are changed, the associated Focus boundaries are recalculated.
+
+Task-linked Focus supports overnight intervals when the selected task occurrences form a valid interval.
+
+The system retains task identifiers rather than relying only on task names.
+
+Invalid or missing task references cause the associated rule to become inactive until corrected.
+
+Ubuntu Launcher integration
+
+Organized can integrate with the compatible Ubuntu Launcher Android application developed by Maclean Of Duart Enterprises.
+
+This integration can activate the launcher's scheduled dumb-phone mode during an applicable Focus interval.
+
+- Schedule-based launcher restrictions.
+- Automatic activation.
+- Automatic expiration.
+- Retention of independent manual launcher settings.
+- Use of the launcher's existing application allowlist.
+- Local communication between compatible applications.
+
+The applications must use compatible versions and matching signing certificates for the signature-protected integration.
+
+Ubuntu Launcher integration does not require cloud communication.
+
+Desktop Focus
+
+The desktop edition retains local Focus rule configuration and portable Focus data.
+
+Desktop operating systems do not expose Android's accessibility, usage-access or notification-listener systems.
+
+Consequently, the desktop edition does not silently terminate other applications or claim to provide the same application-blocking enforcement as Android.
+
+Focus is a voluntary productivity aid rather than a tamper-resistant parental-control or device-administration system.
+
+14. Security and access control
+
+Organized includes multiple independent security scopes.
+
+Application lock
+
+Protect access to the main application using a configured PIN or password.
+
+Notes section lock
+
+Protect access to the entire Notes section independently of the application lock.
+
+Individual note locks
+
+Protect selected notes using individual credentials.
+
+Opening a protected note requires the appropriate authorization.
+
+Automatic inactivity locking
+
+Configure automatic locking after a selected period of inactivity.
+
+Android supports:
+
+- Optional automatic locking.
+- Default five-minute inactivity interval when credentials are configured.
+- Adjustable timeout from 1 to 1,440 minutes.
+- Locking after applicable background inactivity.
+- Manual Lock Now functionality.
+- Credential verification after a cold application launch.
+
+Credential security
+
+Security credentials use:
+
+- Salted password hashing.
+- PBKDF2-HMAC-SHA256.
+- 210,000 hashing iterations.
+- Independent credential scopes.
+- Failed-attempt handling.
+- Local credential verification.
+
+The application does not require an external authentication server.
+
+Protected information handling
+
+Protected note content is restricted in applicable areas, including:
+
+- Home previews.
+- Notes previews.
+- Search results.
+- Unauthorized bulk selection.
+- Unauthorized exports.
+- Launcher widgets.
+
+Android uses secure-window protection when applicable locks are configured.
+
+Important security distinction
+
+Organized's PIN and password systems provide application-level access control.
+
+They do not provide complete encryption of the underlying application database, exported documents or portable backup archives.
+
+Users should protect their device storage and backup files using appropriate operating-system security and encryption.
+
+Scheduled alarms may continue operating while the application is locked, and their configured task information may appear on the alarm screen.
+
+15. Android launcher widgets
+
+Organized supports native Android Home-screen widgets on compatible launchers.
+
+Widget configuration is available under:
+
+Settings → General → Widgets
+
+Widget functionality
+
+- Create section-based widgets.
+- Select available widget sections.
+- Configure widget content.
+- Set maximum displayed rows from 1 to 20.
+- Select applicable shopping lists.
+- Reconfigure supported widget instances.
+- Open Organized pages directly from widgets.
+
+Widget sections can provide access to applicable information from:
+
+- Home.
+- Clock and date.
+- Daily Schedule.
+- Notes.
+- Calendar.
+- Shopping Lists.
+- Daily Insights.
+- Calendar Insights.
+- Calculator.
+- Tools.
+- Settings.
+
+Calculator, Tools and Settings widgets function as page-opening shortcuts rather than complete embedded interactive application interfaces.
+
+Widget privacy
+
+Protected note content is excluded from applicable widgets.
+
+A configured application lock masks widget data as implemented by the Android widget system.
+
+Widgets are refreshed following relevant local data changes and supported system events.
+
+Android periodic widget updates may be delayed by operating-system scheduling.
+
+Widget creation and placement require a compatible launcher.
+
+Portable backups preserve logical widget configurations, but Android-controlled widget IDs and physical launcher placement must be recreated on the destination device.
+
+The desktop edition provides in-app widget equivalents rather than native Android launcher widgets.
+
+16. Settings and customization
+
+Organized provides extensive configuration options for its appearance, navigation, pages, security and productivity systems.
+
+General settings
+
+- Application theme.
+- Default startup page.
+- Display configuration.
+- Widget configuration.
+- Local settings import and export.
+- Portable backup and restoration.
+- Android notification permissions.
+- Exact-alarm permissions.
+- Full-screen alarm permissions.
+
+Display settings
+
+Display settings are located under:
+
+Settings → General → Display
+
+Android includes ten independently editable application palette roles:
+
+- Primary color.
+- Secondary color.
+- Highlight color.
+- Warm accent color.
+- Light background.
+- Dark background.
+- Light cards and panels.
+- Dark cards and panels.
+- Light header.
+- Dark header.
+
+Additional appearance controls include:
+
+- Color-wheel selection.
+- Palette reset.
+- Custom Home photographs.
+- Custom Home background colors.
+- Text-size adjustment.
+- Font-family selection.
+- Bold text.
+- Italic text.
+
+Android text sizes can be configured between 12 and 30 sp.
+
+Available font families include sans-serif, serif and monospace, with additional supported styling options.
+
+Desktop appearance settings are adapted to the computer interface and its available fonts and color controls.
+
+Application themes
+
+- Light theme.
+- Dark theme.
+- Automatic or system theme.
+
+Applicable application components use the selected theme and appearance configuration.
+
+Pages settings
+
+Individual application pages provide their own applicable configuration options.
+
+Home settings
+
+- Date visibility.
+- Clock visibility.
+- Seconds visibility.
+- Time formatting.
+- Date formatting.
+- Home schedule visibility.
+- Daily Insights visibility.
+- Shortcut configuration.
+
+Calendar settings
+
+- Default calendar view.
+- Time format.
+- Starting weekday.
+- Week-number visibility.
+- All-day and multi-day grouping.
+- Cancelled-event visibility.
+- Event emoji display.
+- Event-length settings.
+- Calendar notifications.
+- Calendar Insights visibility.
+
+Notes settings
+
+- Notes section security.
+- Individual note protection.
+- Applicable note-management preferences.
+
+Security settings
+
+- Application lock.
+- Automatic locking.
+- Inactivity timeout.
+- Manual locking.
+- Credential management.
+
+Focus settings
+
+- Global Focus enablement.
+- Focus profiles.
+- Application blocking.
+- Quiet applications.
+- Screen-time limits.
+- Schedule-linked Focus.
+- Ubuntu Launcher integration.
+- Applicable Android permission management.
+
+17. Multilingual support
+
+Organized includes local language resources for six languages.
 
 - English.
-- Spanish (Español).
-- Russian (Русский).
-- Kazakh (Қазақша).
-- Ukrainian (Українська).
-- German (Deutsch).
-- Automatic system-language selection.
+- Español — Spanish.
+- Русский — Russian.
+- Қазақша — Kazakh.
+- Українська — Ukrainian.
+- Deutsch — German.
 
-Android 13+ uses LocaleManager; earlier supported releases use localized resource contexts. The six resource catalogs each contain 742 strings and five plural resources.
+Users can also select the system-default language.
 
-Date and numeric formatting use the selected locale where implemented; time display follows system or configured preferences. Mathematical notation and some utility number outputs remain invariant. User content is not translated.
+Language settings are stored locally and retained in applicable backups.
 
-Platform-managed screens, external apps, installed tone names and the license text may retain their own language. Resource parity does not establish perfect runtime coverage, translation quality or absence of visual clipping.
+The Android edition uses native Android localization resources.
 
-14. Privacy, Data Storage and Permissions
+The desktop edition carries the shared language resources and applies them to supported navigation and interface labels.
 
-Organized has no declared INTERNET or ACCESS_NETWORK_STATE permission, no explicit third-party runtime dependency declarations, and no advertising, analytics or telemetry SDK identified in the supplied source.
+Some desktop-specific labels, uncommon messages, operating-system dialogs and legal license text may remain in English or the system language.
 
-Personal records and inline image attachments are stored in an app-private atomic JSON file; separate private preferences hold security, Focus and widget configuration. Automatic Android backup is disabled.
+User-created notes, event descriptions and other personal information are not automatically translated.
 
-The source uses local Android/Kotlin APIs; external apps or document providers chosen by the user have their own privacy behavior.
+No online translation service is required.
 
-Permissions and special access
+18. Universal cross-platform backup system
 
-Permissions and special access serve specific functions:
+Version 1.1.7 introduces the Organized Portable Backup format shared between Android, Ubuntu, Debian, general Linux and Windows.
 
-- Notifications for reminders and alarms.
-- Exact alarms for scheduled delivery.
-- Full-screen alarm intents for lock-screen controls.
-- Boot restoration for regular alarms.
-- Foreground alarm playback.
-- Vibration and wake locks.
-- Optional camera and microphone for tools.
-- Optional usage/accessibility/notification-listener access for Focus.
-- Signature-protected launcher communication.
+The backup system is designed to allow users to transfer their Organized information between supported platforms without depending on cloud synchronization.
 
-No location permission is declared. Camera, microphone and flash hardware are optional. Android's document picker avoids broad storage permissions.
+Supported backup transfers
 
-15. Technical Specifications and Building
+- Android to Android.
+- Android to Ubuntu.
+- Android to Linux.
+- Android to Windows.
+- Ubuntu to Android.
+- Ubuntu to Windows.
+- Windows to Android.
+- Windows to Ubuntu.
+- Transfers between supported desktop editions.
 
-Property| Configuration
-Application| Organized
-Version name| 1.1.6
-Android versionCode| 17
-Application ID / namespace| com.macleanofduartenterprises.com
-Minimum Android| 11 (API 30)
-Target and compile SDK| 36 (Android 16)
-Programming language| Kotlin
-Interface| Native Android views
-Gradle| 8.13
-Android Gradle Plugin| 8.9.1
-Kotlin| 2.1.20
-JDK/JVM target| 17
-License| AGPL-3.0-only
+Backup contents
 
-Building from source
+The portable backup includes the following applicable application information.
 
-Install JDK 17 and Android SDK platform 36, extract the source and use the bundled Gradle wrapper:
+General information
 
-Debug build:
+- Application preferences.
+- Language configuration.
+- Default startup page.
+- Theme settings.
+- Display configuration.
+- Palette colors.
+- Font settings.
+- Home configuration.
+- Background photographs.
+- Shortcut names and ordering.
+- Page pinning.
 
-"./gradlew :app:assembleDebug"
+Daily Schedule
 
-Release build:
+- All schedule profiles.
+- Main schedule designation.
+- Viewed schedule designation.
+- All scheduled tasks.
+- Task descriptions.
+- Repeat weekdays.
+- Alarm enablement.
+- Alarm lead times.
+- Alarm durations.
+- Applicable alarm sound settings.
+- Vibration settings.
 
-"./gradlew :app:assembleRelease --no-daemon"
+Notes
 
-Localization verification:
+- Note titles.
+- Note content.
+- Creation and modification information.
+- Planned dates.
+- Expiration dates.
+- Note background colors.
+- Notes-page pins.
+- Home pins.
+- Photographs.
+- Sketches.
+- Applicable note security configuration.
 
-"./gradlew :app:verifyLocalization"
+Calendar
 
-The release must be signed separately. Preserve the existing signing certificate to install an update over an existing copy.
+- Individual calendar events.
+- Recurring event series.
+- Expanded event occurrences.
+- Event dates and times.
+- Event descriptions.
+- All-day events.
+- Multi-day events.
+- Event statuses.
+- Event reminders.
+- Recurrence exclusions.
+- Individual occurrence overrides.
+- Calendar pins.
+- Calendar preferences.
+- World clocks.
+- Calendar Insights preferences.
 
-Build-time downloads may be required; the application itself does not require Internet access. AGP 8.9.1 may warn about compile SDK 36.
+Shopping Lists
 
-Source includes the Gradle wrapper, AGPL license, native resources, tests and verification scripts under tools/.
+- Shopping lists.
+- List names and notes.
+- Currency labels.
+- Product names.
+- Quantities.
+- Units.
+- Suppliers.
+- Prices.
+- Product notes.
+- Purchased statuses.
+- List and product ordering.
+- Home pins.
 
-Release verification
+Security
 
-The supplied APK's binary manifest confirms the version, package, SDK levels and permission configuration above. Its build metadata matches the stated toolchain.
+- Credential hashes.
+- Credential salts.
+- Security scopes.
+- Application-lock configuration.
+- Notes-lock configuration.
+- Individual note-lock configuration.
+- Automatic-locking preferences.
+- Inactivity settings.
 
-APK SHA-256:
+Focus and widgets
 
-"b0a62f2fc2d2443fbe44cee827b02defdaddb336975163334287d46541e5af0a"
+- Focus profiles.
+- Selected application rules.
+- Screen-time limits.
+- Quiet-application configuration.
+- Task-linked Focus references.
+- Applicable launcher integration settings.
+- Widget configuration templates.
+- Widget section preferences.
+- Applicable desktop-specific state.
 
-16. Operational Notes and Verification
+Portable backup structure
 
-Grant the relevant Android permissions for reliable alarm delivery and Focus controls.
+The Organized Portable Backup uses a ZIP archive containing a standardized internal structure.
 
-On Android 14+, full-screen alarm access must be allowed; when unavailable, Android may present a notification instead. Exact-alarm denial, force-stop, power restrictions and shutdown can delay or prevent reminders or expiry.
+Required entries include:
 
-Missed reminders while powered off are not replayed. Snoozes are not restored after reboot or force-stop; queued alarms can ring later than their scheduled times. The app does not bypass secure keyguard, DND or alarm volume.
+- manifest.json
+- data/portable-data.json
+- calendar/all-events.ics
 
-Included tests and audits
+Applicable media is also included under the attachments directory.
 
-The supplied source includes JVM tests for:
+Backup manifest
 
-- Core data and recurrence logic.
-- Note imports.
-- Focus.
-- Schedule exports.
-- Utility mathematics.
+The manifest contains backup-format metadata and SHA-256 integrity information.
+
+Authoritative portable data
+
+The portable-data.json file contains the authoritative Organized data using the shared Android Store schema.
+
+This preserves application-specific information that cannot be represented completely using ordinary calendar or text files.
+
+Complete ICS calendar
+
+Every portable backup contains:
+
+calendar/all-events.ics
+
+This file contains the expanded calendar occurrences represented by Organized, including imported and locally created events and supported recurring occurrences after applicable exclusions and overrides.
+
+The original recurrence-series semantics and Organized-specific metadata remain preserved within the authoritative JSON data.
+
+The included ICS file can also be used independently with compatible calendar applications.
+
+Media preservation
+
+Photographs, sketches and applicable background images are preserved in the portable data.
+
+Media is represented in the JSON using Base64 data and duplicated under the attachments directory for inspection and interoperability.
+
+Cross-platform conversion
+
+The backup system handles applicable differences between Android and desktop representations.
+
+This includes:
+
+- Android signed ARGB color values.
+- Desktop hexadecimal color values.
+- Platform-specific appearance representations.
+- Applicable alarm sound normalization.
+- Portable widget configuration.
+- Desktop-specific state.
+
+Device-specific sound URIs, operating-system permissions, installed application identities and physical launcher widget placement cannot always be transferred directly.
+
+Backup validation
+
+The portable backup system performs validation before restoration.
+
+Implemented validation includes:
+
+- Backup format checks.
+- Manifest validation.
+- SHA-256 integrity verification.
+- ZIP path safety checks.
+- Individual entry size limits.
+- Total archive size limits.
+- Validation of major data structures.
+
+Checksums provide integrity checking, not encryption or proof of the backup's origin.
+
+Backup and restoration
+
+Use the application's backup and restore controls to create or import portable archives.
+
+A portable backup is a data-transfer and restoration system, not continuous synchronization between devices.
+
+Restoration can replace existing local application data. Create a current backup before restoring another archive.
+
+Legacy settings backups
+
+Android retains its settings-specific JSON import and export functionality.
+
+These smaller settings backups preserve applicable preferences and appearance information but are not equivalent to the complete portable backup.
+
+For device migration or comprehensive application recovery, use the full portable ZIP backup.
+
+19. Desktop application
+
+Organized Desktop provides an interface specifically adapted for Ubuntu, Debian, Linux and Windows computers.
+
+Desktop interface
+
+- Persistent left-side navigation.
+- Dedicated top action bar.
+- Resizable application window.
+- Wider content panels.
+- Scrollable application pages.
+- Organized card layouts.
+- Two-pane Notes interface.
+- Native desktop controls.
+- Anchored dropdown menus.
+- Mouse and keyboard interaction.
+- Desktop-oriented calendar navigation.
+- Improved use of larger screens.
+
+The default desktop window size is 1,280 × 820 pixels, with a minimum size of 920 × 620 pixels.
+
+The interface expands to accommodate larger monitors.
+
+Desktop navigation
+
+The persistent navigation provides access to:
+
+- Home.
+- Daily Schedule.
+- Notes.
+- Calendar.
+- Shopping Lists.
+- Calculator.
+- Tools.
+- Settings.
+
+Desktop feature compatibility
+
+The desktop editions retain the major platform-independent Organized systems.
+
+These include:
+
+- Home dashboard.
+- Daily Schedule profiles.
+- Task management.
+- Desktop alarms.
+- Notes and note security.
+- Calendar and recurring events.
+- ICS import and export.
+- World clocks.
+- Shopping Lists.
+- Scientific Calculator.
+- Additional calculators.
+- Supported practical utilities.
+- Desktop photo Color Picker.
+- Appearance customization.
+- Language configuration.
+- Local data storage.
+- Portable backup and restoration.
+
+Android-specific hardware and operating-system functions are adapted where practical.
+
+Features that require unavailable desktop hardware or Android-only APIs are identified rather than falsely represented as fully functional desktop equivalents.
+
+20. Ubuntu and Debian installation
+
+Organized is available in Debian-format application packages.
+
+Standard package
+
+Install the standard Ubuntu package from the directory containing the downloaded file:
+
+sudo apt install ./organized-desktop_1.1.7-1_ubuntu_all.deb
+
+The package installs the application and its desktop-menu entry.
+
+Required system dependencies must be available.
+
+Self-contained offline Ubuntu package
+
+An AMD64 offline Ubuntu package is also available for compatible computers without an active Internet connection.
+
+Installation:
+
+cd ~/Downloads
+sudo dpkg -i Organized-Desktop-1.1.7-Ubuntu-Offline-amd64.deb
+
+The offline package is intended to provide the bundled runtime required for normal application operation on compatible Ubuntu systems.
+
+Standard installation locations
+
+Application files:
+
+/usr/lib/organized-desktop
+
+Application launcher:
+
+/usr/bin/organized-desktop
+
+The application can also be opened from the installed desktop application-menu entry.
+
+21. Portable Linux edition
+
+Organized is available as a portable Linux archive.
+
+The portable edition includes the desktop application source, runtime requirements and a local startup script.
+
+Extract the archive and enter its directory:
+
+tar -xzf Organized-Desktop-1.1.7-Linux-Portable.tar.gz
+cd Organized-Desktop-1.1.7-Linux-Portable
+
+Run the supplied launcher:
+
+chmod +x Run-Organized.sh
+./Run-Organized.sh
+
+The portable launcher can create a private Python environment and install the declared dependencies.
+
+An Internet connection or locally available dependencies may be required during initial setup.
+
+The portable archive is not the same as the self-contained offline Ubuntu package.
+
+22. Windows edition
+
+The Windows distribution includes:
+
+- Organized.exe.
+- Run-Organized.bat.
+- Build-Windows.ps1.
+- Desktop application source.
+- Runtime requirements.
+- License.
+- Documentation.
+
+Extract the entire Windows archive before launching the application.
+
+Open Organized.exe or Run-Organized.bat from the extracted directory.
+
+The supplied Organized.exe is a native x86-64 Windows launcher that starts the accompanying setup and application-launching process.
+
+The launcher requires Python 3.10 or newer and may require Internet access during initial dependency installation.
+
+After successful setup, the primary organizer functionality operates locally.
+
+The supplied PowerShell build script can be used on Windows to produce a standalone executable using PyInstaller.
+
+The included launcher should not be separated from its required accompanying files.
+
+23. Local storage and data ownership
+
+Organized stores application information locally.
+
+Android
+
+Application records and applicable attachments are stored in the application's private storage.
+
+Android's document-selection system is used for supported file imports and exports.
+
+Broad access to all device storage is not required for ordinary file-management operations.
+
+Linux and Ubuntu
+
+Application data is stored under:
+
+$XDG_DATA_HOME/organized/organized-v1.json
+
+When XDG_DATA_HOME is not configured, the default location is:
+
+~/.local/share/organized/organized-v1.json
+
+Windows
+
+Application data is stored under:
+
+%APPDATA%\Organized\organized-v1.json
+
+Data persistence
+
+Organized uses local JSON-based persistence and atomic file-saving mechanisms.
+
+Desktop saving uses temporary-file writing and atomic replacement to reduce the risk of incomplete writes.
+
+Regular portable backups remain recommended to protect against device failure, accidental deletion or storage corruption.
+
+24. Privacy and independence
+
+Organized is designed around local operation and user-controlled information.
+
+The application does not require:
+
+- A cloud account.
+- A Google account.
+- A Microsoft account.
+- Google Play Services for its core functionality.
+- Firebase.
+- Advertising services.
+- Analytics services.
+- Tracking services.
+- Remote telemetry.
+- Mandatory online synchronization.
+- An external calculation service.
+- An external authentication server.
+- An automatic update-checking service.
+
+The Android manifest does not request Internet access.
+
+The desktop application's primary functionality does not require a network connection after applicable dependencies have been installed.
+
+Microphone, camera and sensor information is processed locally for the selected utility.
+
+Organized does not save microphone recordings as part of its measurement tools or save live-camera Color Picker frames.
+
+External links are opened using the user's selected operating-system applications. Those external applications operate according to their own permissions and privacy policies.
+
+25. Android permissions
+
+Certain optional features require Android permissions or special operating-system access.
+
+These include applicable access for:
+
+- Notifications.
+- Exact alarms.
+- Full-screen alarms.
+- Device reboot events.
+- Alarm foreground services.
+- Display wake functionality.
+- Vibration.
+- Microphone.
+- Camera.
+- Accessibility services.
+- Application usage statistics.
+- Notification-listener services.
+
+Permissions are associated with the relevant application functionality.
+
+For example:
+
+- Microphone access supports the Sound Meter and Pitch Tuner.
+- Camera access supports the live Color Picker and Flashlight.
+- Accessibility access supports optional Focus application blocking.
+- Usage access supports optional screen-time limits.
+- Notification-listener access supports optional notification quieting.
+
+Users can leave optional functionality disabled if they do not wish to grant its required access.
+
+26. Technical architecture
+
+Android
+
+- Kotlin.
+- Native Android graphical components.
+- Android AlarmManager.
+- Android foreground media-playback services.
+- Native Android notifications.
+- Native Android AppWidget system.
+- Camera2.
+- TextureView.
+- AudioTrack.
+- Native microphone and sensor APIs.
+- Android Storage Access Framework.
+- Native localization resources.
+- Local JSON persistence.
+- PBKDF2-HMAC-SHA256 credential hashing.
+
+Build configuration:
+
+- Minimum SDK: 30.
+- Target SDK: 36.
+- Compile SDK: 36.
+- Gradle: 8.13.
+- Android Gradle Plugin: 8.9.1.
+- Kotlin: 2.1.20.
+- Recommended JDK: 17.
+
+The Android application does not require runtime third-party libraries for its implemented core functionality.
+
+Desktop
+
+- Python 3.10 or newer recommended.
+- Tk-based graphical interface.
+- Shared portable data schema.
+- Local JSON storage.
+- Native file-selection dialogs.
+- Operating-system link handling.
+- Local alarm scheduler.
+- Pillow-based image processing.
+- PDF document-generation support.
+- Optional sounddevice microphone processing.
+- Platform-specific packaging and startup scripts.
+
+The desktop application does not compile or embed the Android application runtime.
+
+27. Building from source
+
+Organized is distributed with source code for Android and desktop platforms.
+
+Android build
+
+Install a compatible JDK 17, Android SDK platform 36 and the required Android build tools.
+
+Build a debug APK:
+
+./gradlew :app:assembleDebug
+
+Build a release APK:
+
+./gradlew :app:assembleRelease --no-daemon
+
+Release APKs must be signed using the appropriate signing key.
+
+To update an existing installation without uninstalling it, use the same application signing identity as the installed version.
+
+Private release-signing keys are not distributed as part of the public source code.
+
+Linux desktop build and execution
+
+Create a private Python environment:
+
+python3 -m venv .venv
+
+Activate it:
+
+. .venv/bin/activate
+
+Install the declared dependencies:
+
+python -m pip install -r requirements.txt
+
+Run Organized:
+
+python -m organized
+
+Windows desktop build and execution
+
+Create a Python environment:
+
+py -3 -m venv .venv
+
+Install dependencies:
+
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Run Organized:
+
+.\.venv\Scripts\python.exe -m organized
+
+The supplied Build-Windows.ps1 script provides the Windows standalone-build procedure.
+
+28. Testing and verification
+
+The Organized source includes automated verification tools covering applicable application systems.
+
+Android verification includes tests and source audits for:
+
+- Core data handling.
+- Daily Schedule profiles.
+- Task timing.
+- Alarm configuration.
+- Calendar recurrence.
+- ICS import and export.
+- Recurrence exclusions.
+- Calendar navigation.
+- Notes.
+- Note import.
+- Note expiration.
+- Shopping calculations.
+- Home daily planning.
+- Daily Insights placement.
+- Focus rules.
+- Security credentials.
+- Calculator utilities.
 - Camera color sampling.
-- Credential checks.
-- Dropdown geometry.
+- Dropdown behavior.
+- Localization resources.
+- Portable backup structure.
 
-Additional source-level audits cover localization, alarm-window initialization and Home section ordering.
+Desktop verification includes tests for:
 
-For this README, the localization, dropdown, alarm-window and Home ordering audits were rerun successfully, and the supplied APK's JAR signature verified.
+- Local storage.
+- Recurring events.
+- Note expiration.
+- Daily planning.
+- Credential hashing.
+- Calculator restrictions.
+- Photo pixel selection.
+- Note imports.
+- Calendar exports.
+- Clickable-link detection.
+- Portable backup round trips.
+- Cross-platform data conversion.
+- Privacy-related source checks.
 
-This is not a fresh Android build, APK-to-source reproducibility proof, full Android signing-scheme verification or physical-device test. Hardware utilities, widget hosting, lock-screen behavior, security and translations should be verified on the intended device before relying on them.
+Run the desktop test suite using:
 
-License and Source Provenance
+python -m unittest discover -s tests -v
 
-Organized is licensed under the GNU Affero General Public License version 3 (AGPL-3.0-only).
+Android verification scripts are available under the source archive's tools directory.
 
-The full license is included in the source, APK assets and in-app License section. Users may study, modify and redistribute the software according to the license's terms.
+The Android and Ubuntu versions have successfully compiled and operated on the developer's devices.
 
-The calendar logic was adapted from MODE Handyman 2.3.2; the Toolbox project was used as a functional/UI reference for the calculator and utility pages, without incorporating its source or framework dependencies.
+Windows-specific runtime behavior, hardware-dependent utilities and every possible cross-platform migration combination should be tested on their respective target systems before being treated as fully verified.
+
+29. Version 1.1.7 release highlights
+
+Version 1.1.7 consolidates the existing Organized functionality and introduces significant improvements to cross-platform compatibility, desktop usability and Android audio generation.
+
+Major changes include:
+
+- Universal portable ZIP backup format.
+- Android, Ubuntu, Linux and Windows backup interoperability.
+- Complete expanded ICS calendar included in portable backups.
+- Preservation of recurrence-series information.
+- Preservation of notes, photographs and drawings.
+- Preservation of schedules and alarm configurations.
+- Preservation of shopping lists and purchased-item states.
+- Preservation of security hashes and security settings.
+- Preservation of Focus configuration.
+- Preservation of logical widget configurations.
+- Cross-platform color conversion.
+- Backup integrity validation.
+- Redesigned desktop interface.
+- Expanded desktop schedule management.
+- Expanded desktop note-management controls.
+- Expanded desktop calendar-management controls.
+- Expanded desktop world-clock management.
+- Expanded desktop shopping-list controls.
+- Improved desktop alarm controls.
+- Daily Insights positioned beneath pinned Home information.
+- Updated Android Tone Generator.
+- Continuous native AudioTrack waveform synthesis.
+- Improved Android audio playback and resource-cleanup architecture.
+- Continued local-first operation.
+- Continued AGPLv3 licensing.
+- No mandatory cloud services, advertisements or tracking systems.
+
+30. License
+
+Organized is free and open-source software licensed under the GNU Affero General Public License version 3 only.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+Users may use, study, modify and redistribute Organized in accordance with the terms of its license.
+
+Modified versions and redistributed software must comply with the applicable source-code availability and licensing obligations of the GNU Affero General Public License.
+
+The complete license is included within the source distributions.
+
+31. Developer
 
 Maclean Of Duart Enterprises
+
+Website:
+
+https://macleanofduartenterprises.com
+
+Source code and project repository:
+
+https://github.com/Maclean-Of-Duart-Enterprises/Organized
+
+Organized
+
+One application for personal organization, daily routines, scheduling, notes, calendars, shopping, calculations, practical tools and focused productivity.
+
+Local operation. Customizable functionality. Cross-platform portability. Open-source development. User-controlled information.
+
+Copyright © Maclean Of Duart Enterprises.
+
+Licensed under GNU AGPLv3.
+
+<img width="1080" height="2400" alt="1000054295" src="https://github.com/user-attachments/assets/19a46243-3f4d-4ea5-9554-b1a1f4bafd51" />
+<img width="1080" height="2400" alt="1000054294" src="https://github.com/user-attachments/assets/762b04ef-2dfb-4591-be2f-a6cf5e5be0c4" />
+<img width="1080" height="2400" alt="1000054293" src="https://github.com/user-attachments/assets/08884e66-c332-439a-9949-b4f728553c08" />
+<img width="1080" height="2400" alt="1000054292" src="https://github.com/user-attachments/assets/e87e61a4-f662-4ec6-8872-5b08c86bace1" />
+<img width="1080" height="2400" alt="1000054291" src="https://github.com/user-attachments/assets/f49994ae-8833-4d60-9975-32e083cd3bde" />
+<img width="1080" height="2400" alt="1000054290" src="https://github.com/user-attachments/assets/ecf987dc-ccb2-4187-b8af-0c3715e26595" />
+<img width="1080" height="2400" alt="1000054289" src="https://github.com/user-attachments/assets/a4d3239d-fd9f-4772-8593-eb6346222af9" />
+<img width="1080" height="2400" alt="1000054288" src="https://github.com/user-attachments/assets/10d5852c-ac53-4dc8-83fb-a355fa1475fa" />
+<img width="1080" height="2400" alt="1000054287" src="https://github.com/user-attachments/assets/6ce99169-0198-48fa-814b-bcd566eacde9" />
+<img width="1080" height="2400" alt="1000054286" src="https://github.com/user-attachments/assets/22a399fb-8279-441b-9ff4-005fc891f700" />
+<img width="1080" height="2400" alt="1000054285" src="https://github.com/user-attachments/assets/3819743b-ab7f-49be-bbf4-61357539a664" />
+<img width="1080" height="2400" alt="1000054284" src="https://github.com/user-attachments/assets/156507fc-c14f-46a7-b9e7-7f5e280beaff" />
+<img width="1080" height="2400" alt="1000054283" src="https://github.com/user-attachments/assets/9e0a3b2e-8acd-4870-bfdd-24365e794760" />
+<img width="1080" height="2400" alt="1000054282" src="https://github.com/user-attachments/assets/b0f952af-a39d-4646-b813-22ee3a4f32a1" />
+<img width="1366" height="768" alt="1000054265" src="https://github.com/user-attachments/assets/173ef0c3-03f7-445e-90f4-28c6c1c4d9fa" />
+<img width="1366" height="768" alt="1000054266" src="https://github.com/user-attachments/assets/9448c701-6e4e-4896-b5e9-0660426a151b" />
+<img width="1366" height="768" alt="1000054267" src="https://github.com/user-attachments/assets/a1f8ea48-b423-47d9-aad7-39cb27265820" />
+<img width="1366" height="768" alt="1000054268" src="https://github.com/user-attachments/assets/e2a7be94-45e7-4694-a087-bbdd0cffe3a7" />
+<img width="1366" height="768" alt="1000054269" src="https://github.com/user-attachments/assets/37a9c391-5b6d-4b3f-a4b4-63ecca1b348d" />
+<img width="1366" height="768" alt="1000054270" src="https://github.com/user-attachments/assets/cbc7b12e-9e9e-4022-bbc3-44ae6a943e73" />
+<img width="1366" height="768" alt="1000054271" src="https://github.com/user-attachments/assets/9971dbed-12d1-484f-99af-28c521168dc2" />
+<img width="1366" height="768" alt="1000054272" src="https://github.com/user-attachments/assets/207fc96a-bcc1-4db9-86c5-4e79c4126cde" />
+<img width="1366" height="768" alt="1000054273" src="https://github.com/user-attachments/assets/ac2e799a-24a1-48b0-9285-9721139c215a" />
+<img width="1366" height="768" alt="1000054274" src="https://github.com/user-attachments/assets/91d01628-45b4-47c5-ba46-208cfe2a5892" />
+<img width="1366" height="768" alt="1000054275" src="https://github.com/user-attachments/assets/2e5eb4d7-7b1d-4afc-b798-1588c5ca8ee6" />
