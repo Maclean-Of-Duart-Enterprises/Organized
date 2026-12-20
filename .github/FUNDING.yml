@@ -12,5 +12,4 @@ lfx_crowdfunding: # Replace with a single LFX Crowdfunding project-name e.g., cl
 polar: # Replace with a single Polar username
 buy_me_a_coffee: # Replace with a single Buy Me a Coffee username
 thanks_dev: # Replace with a single thanks.dev username
-custom: https://cash.app/$IvanWMcClain, 
-custom: https://www.paypal.com/qrcodes/venmocs/ce31a064-f3e9-45ff-9915-28718c7d1ae3?created=1797800893
+custom: https://cash.app/$IvanWMcClain
