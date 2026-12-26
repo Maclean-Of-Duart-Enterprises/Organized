@@ -4,6 +4,9 @@ Developed by Maclean Of Duart Enterprises
 
 Organize your life, manage your time, plan your activities and maintain control over your information.
 
+<img width="2172" height="724" alt="1000081144" src="https://github.com/user-attachments/assets/c5a058ff-8fbb-462e-951e-be48f672d67b" />
+
+
 Organized is a comprehensive, open-source personal organization and productivity application that combines daily schedules, alarms, calendars, notes, shopping lists, calculators, practical utilities, Focus management, customizable interfaces, local security and cross-platform backup systems into a single application.
 
 Organized is designed for independent, local-first operation without mandatory cloud services, user accounts, advertising, analytics or tracking.
@@ -30,6 +33,9 @@ Supported platforms
 The Android application uses Kotlin and native Android components. The desktop application uses Python and Tk-based graphical components, with an interface adapted specifically for desktop and laptop computers.
 
 Android and Ubuntu editions have been successfully compiled and operated on the developer's devices.
+
+<img width="1672" height="941" alt="1000081145" src="https://github.com/user-attachments/assets/29ae98ef-8b6f-4670-9d77-a59e35138308" />
+
 
 2. Home dashboard
 
